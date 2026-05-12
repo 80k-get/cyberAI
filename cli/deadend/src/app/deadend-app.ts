@@ -307,7 +307,8 @@ export class DeadendApp {
     this.config = await loadAppConfig();
     this.settings = await loadSettings();
 
-    this.executionMode = this.settings.executionMode ?? "yolo";
+    // Use command line mode if provided, otherwise use settings, default to "yolo"
+    this.executionMode = this.args.mode ?? this.settings.executionMode ?? "yolo";
 
     const defaultModel = getDefaultChatModel(this.config);
     this.currentModel = this.settings.provider

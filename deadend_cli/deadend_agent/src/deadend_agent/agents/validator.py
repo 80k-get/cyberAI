@@ -2,11 +2,9 @@
 # Licensed under the GNU Affero General Public License v3
 # See LICENSE file for full license information.
 
-"""Routing agent for directing workflow execution between different AI agents.
-
-This module implements an AI agent that analyzes the current state of security
-research workflows and determines which agent should be invoked next based on
-the context, progress, and requirements of the ongoing assessment.
+"""用于在不同 AI 代理之间进行工作流调度与路由的路由代理。
+该模块实现了一个 AI 代理，用于分析当前安全研究工作流的状态，
+并根据上下文、进展情况以及评估需求，决定下一步应调用哪个代理。
 """
 from typing import Dict
 from pydantic import BaseModel
@@ -19,8 +17,7 @@ class ValidatorOutput(BaseModel):
 
 class ValidatorAgent(AgentRunner):
     """
-    Router agent reroutes the workflow to the specific agent
-    that we need to use. 
+    路由代理用于将工作流重新定向到我们需要使用的特定代理。
     """
     def __init__(self, model, deps_type, tools, available_agents: Dict[str, str]):
 
